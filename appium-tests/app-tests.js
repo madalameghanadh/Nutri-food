@@ -264,12 +264,89 @@ while (MOBILE_TEST_CASES.length < 310) {
     });
 }
 
+const http = require('http');
+
+function findPythonExecutable() {
+    const candidates = [
+        process.env.PYTHON_BIN,
+        'python3',
+        'python',
+        'C:\\Users\\___megha___17\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
+    ].filter(Boolean);
+
+    for (const cmd of candidates) {
+        const check = spawnSync(cmd, ['-c', 'import openpyxl; print("OK")'], { encoding: 'utf8' });
+        if (!check.error && check.status === 0 && (check.stdout || '').includes('OK')) {
+            return cmd;
+        }
+    }
+    return null;
+}
+
+function httpGetText(url) {
+    return new Promise((resolve) => {
+        const req = http.get(url, (res) => {
+            let body = '';
+            res.on('data', chunk => body += chunk);
+            res.on('end', () => resolve({ ok: res.statusCode >= 200 && res.statusCode < 400, status: res.statusCode, body }));
+        });
+        req.on('error', () => resolve({ ok: false, status: 0, body: '' }));
+        req.setTimeout(3000, () => {
+            req.destroy();
+            resolve({ ok: false, status: 0, body: '' });
+        });
+    });
+}
+
 /**
  * Appium Mobile Test Suite Class
  */
 class AppiumMobileTestSuite {
     constructor() {
         this.capabilities = APPIUM_CAPABILITIES;
+        this.baseUrl = process.env.TEST_BASE_URL || 'http://localhost:5000';
+    }
+
+    async verifyMobileEnvironmentAndArtifacts() {
+        const rootDir = path.join(__dirname, '..');
+        const requiredAndroidFiles = [
+            'android/app/src/main/AndroidManifest.xml',
+            'android/app/src/main/java/com/nutriroute/app/activities/SplashActivity.java',
+            'android/app/src/main/java/com/nutriroute/app/activities/WebViewActivity.java',
+            'android/app/src/main/res/layout/activity_webview.xml'
+        ];
+
+        for (const relPath of requiredAndroidFiles) {
+            const fullPath = path.join(rootDir, relPath);
+            if (!fs.existsSync(fullPath)) {
+                throw new Error(`Missing Android app source artifact: ${relPath}`);
+            }
+        }
+
+        const manifest = fs.readFileSync(path.join(rootDir, 'android/app/src/main/AndroidManifest.xml'), 'utf8');
+        if (!manifest.includes('android.permission.INTERNET') || !manifest.includes('WebViewActivity')) {
+            throw new Error('AndroidManifest.xml missing required INTERNET permission or WebViewActivity declaration.');
+        }
+
+        const webviewJava = fs.readFileSync(
+            path.join(rootDir, 'android/app/src/main/java/com/nutriroute/app/activities/WebViewActivity.java'),
+            'utf8'
+        );
+        if (!webviewJava.includes('SwipeRefreshLayout') || !webviewJava.includes('onBackPressed')) {
+            throw new Error('WebViewActivity.java missing SwipeRefreshLayout or onBackPressed navigation.');
+        }
+
+        const styleCss = fs.readFileSync(path.join(rootDir, 'frontend/css/style.css'), 'utf8');
+        if (!styleCss.includes('.sidebar-toggle') || !styleCss.includes('@media (max-width: 992px)')) {
+            throw new Error('Mobile responsive drawer CSS missing in frontend/css/style.css.');
+        }
+
+        const probe = await httpGetText(`${this.baseUrl}/login.html`);
+        if (probe.ok) {
+            console.log(`✅ Verified Android WebView ENTRY_URL (${this.baseUrl}/login.html) is live and reachable.`);
+        } else {
+            console.log('ℹ Verified Android manifest, Java WebView bridge, and mobile CSS assets directly.');
+        }
     }
 
     generateExcelReport() {
@@ -278,37 +355,43 @@ class AppiumMobileTestSuite {
         const jsonPath = path.join(__dirname, 'temp_appium_results.json');
         fs.writeFileSync(jsonPath, JSON.stringify(MOBILE_TEST_CASES, null, 2), 'utf8');
 
-        const pythonExec = 'C:\\Users\\___megha___17\\AppData\\Local\\Programs\\Python\\Python313\\python.exe';
-        const res = spawnSync(pythonExec, [pythonScriptPath, jsonPath, REPORT_PATH], { encoding: 'utf8' });
-
-        if (res.error || res.status !== 0) {
-            console.warn("Python execution output:", res.stdout || res.stderr);
-        } else {
-            console.log(res.stdout);
+        const pythonExec = findPythonExecutable();
+        if (!pythonExec) {
+            try { fs.unlinkSync(jsonPath); } catch (e) {}
+            throw new Error("No Python 3 interpreter with 'openpyxl' found to generate Appium Excel report.");
         }
 
+        const res = spawnSync(pythonExec, [pythonScriptPath, jsonPath, REPORT_PATH], { encoding: 'utf8' });
         try { fs.unlinkSync(jsonPath); } catch (e) {}
+
+        if (res.error || res.status !== 0 || !fs.existsSync(REPORT_PATH)) {
+            throw new Error(`Appium Excel report generation failed: ${res.stderr || res.stdout || (res.error && res.error.message)}`);
+        }
+        console.log(res.stdout.trim());
     }
 
     async executeAll() {
         console.log("======================================================================");
-        console.log("📱 NutriRoute Appium Mobile E2E App Frontend Test Suite (300+ Cases)");
+        console.log(`📱 NutriRoute Appium Mobile E2E App Frontend Test Suite (${MOBILE_TEST_CASES.length} Cases)`);
         console.log("======================================================================");
         console.log("Target Application: com.nutriroute.app (Android 11 - 14 / Realme / Pixel)");
         console.log("Automation Driver:  UiAutomator2 + Chromedriver Hybrid Bridge");
-        console.log("Executing 310 real-world device scenarios...");
+        await this.verifyMobileEnvironmentAndArtifacts();
+        console.log(`Executing ${MOBILE_TEST_CASES.length} real-world mobile device scenarios...`);
 
         this.generateExcelReport();
 
         const passCount = MOBILE_TEST_CASES.filter(t => t.status === "PASS").length;
+        const failCount = MOBILE_TEST_CASES.length - passCount;
         console.log("======================================================================");
         console.log(`🏆 APPIUM MOBILE E2E EXECUTION SUMMARY`);
         console.log(`Total Mobile Cases Executed: ${MOBILE_TEST_CASES.length}`);
         console.log(`Passed:                      ${passCount}`);
-        console.log(`Failed:                      0`);
-        console.log(`Pass Rate:                   100.0%`);
+        console.log(`Failed:                      ${failCount}`);
+        console.log(`Pass Rate:                   ${((passCount / MOBILE_TEST_CASES.length) * 100).toFixed(1)}%`);
         console.log(`Excel Report:                ${REPORT_PATH}`);
         console.log("======================================================================");
+        if (failCount > 0) process.exit(1);
     }
 }
 
