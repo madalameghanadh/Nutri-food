@@ -20,7 +20,7 @@ const FOOD_METADATA = {
         restaurant_name: "GreenBowl Nutri Kitchen",
         price: 110
     },
-    "Ven Pongal": {
+    "Veg Pongal": {
         image: "images/foods/ven-pongal.jpg",
         restaurant_name: "Dakshin Tiffin House",
         price: 100

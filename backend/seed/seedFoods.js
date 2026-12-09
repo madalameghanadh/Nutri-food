@@ -57,9 +57,9 @@ const FOODS_SEED = [
         tags: ["breakfast", "vegetarian", "high-fiber", "low-calorie"]
     },
     {
-        name: "Ven Pongal",
+        name: "Veg Pongal",
         category: "Breakfast",
-        description: "Comforting South Indian rice and moong dal dish tempered with black pepper and ghee.",
+        description: "Comforting South Indian vegetable rice and moong dal pongal tempered with black pepper and ghee.",
         price: 100,
         calories: 310,
         protein: 8,

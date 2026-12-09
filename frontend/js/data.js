@@ -66,7 +66,8 @@ const NUTRIRoute_FOODS = [
     },
     {
         id: "food_4",
-        name: "Ven Pongal with Coconut Chutney",
+        name: "Veg Pongal with Coconut Chutney",
+        restaurant_name: "Dakshin Tiffin House",
         category: "Breakfast",
         cuisine: "South Indian",
         diet: "Vegetarian",
@@ -80,9 +81,9 @@ const NUTRIRoute_FOODS = [
         tags: ["breakfast", "vegetarian", "south-indian"],
         allergens: ["dairy", "nuts"],
         dislikes: ["cashews"],
-        ingredients: ["Raw Rice", "Moong Dal", "Ghee", "Black Pepper", "Cumin", "Cashews"],
+        ingredients: ["Raw Rice", "Moong Dal", "Mixed Vegetables", "Ghee", "Black Pepper", "Cumin", "Cashews"],
         benefits: ["Comforting protein-carbohydrate balance", "Anti-inflammatory cumin & black pepper"],
-        image: "https://images.unsplash.com/photo-1630383249896-424e482df921?w=600&auto=format&fit=crop&q=80"
+        image: "images/foods/ven-pongal.jpg"
     },
     {
         id: "food_5",

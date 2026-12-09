@@ -193,7 +193,7 @@ const NutriApp = {
         } else if (msg.includes('high-protein') || msg.includes('protein')) {
             return `Top high-protein picks: <strong>Herbed Grilled Chicken Bowl</strong> (38g protein), <strong>Paneer Tikka Protein Bowl</strong> (22g protein), or <strong>Sprouted Moong Salad</strong> (10g protein).`;
         } else if (msg.includes('south indian')) {
-            return `Recommended South Indian options: <strong>Ragi Dosa</strong>, <strong>Ven Pongal</strong>, <strong>Lemon Rice</strong>, and <strong>Soothing Curd Rice</strong>!`;
+            return `Recommended South Indian options: <strong>Ragi Dosa</strong>, <strong>Veg Pongal</strong>, <strong>Lemon Rice</strong>, and <strong>Soothing Curd Rice</strong>!`;
         } else if (msg.includes('vegetarian')) {
             return `We have 35+ delicious vegetarian options like <strong>Punjabi Rajma Chawal</strong>, <strong>Palak Paneer</strong>, and <strong>Millet Power Bowl</strong>.`;
         } else if (msg.includes('recommended') || msg.includes('my foods')) {
