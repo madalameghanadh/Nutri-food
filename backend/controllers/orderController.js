@@ -36,11 +36,12 @@ const orderController = {
                 return {
                     id: item.id || null,
                     name: item.name || 'Healthy Dish',
+                    restaurant_name: item.restaurant_name || 'NutriRoute Kitchen',
                     price: price,
                     quantity: qty,
                     calories: cal,
                     category: item.category || 'Healthy',
-                    image: item.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'
+                    image: item.image || 'images/foods/avocado-quinoa-bowl.jpg'
                 };
             });
 

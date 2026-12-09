@@ -104,7 +104,7 @@ function renderRecommendations() {
         return `
             <div class="card food-card" style="display:flex; flex-direction:column; overflow:hidden; padding:0;">
                 <div style="position:relative; height:180px;">
-                    <img src="${food.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'}" alt="${food.name}" style="width:100%; height:100%; object-fit:cover;">
+                    <img src="${food.image || 'images/foods/avocado-quinoa-bowl.jpg'}" alt="${food.name}" style="width:100%; height:100%; object-fit:cover;">
                     <span class="badge badge-success" style="position:absolute; top:12px; right:12px; font-weight:700; box-shadow:0 4px 6px rgba(0,0,0,0.15);">
                         <i class="fa-solid fa-sparkles"></i> ${score}% Match
                     </span>
@@ -113,7 +113,8 @@ function renderRecommendations() {
                     </span>
                 </div>
                 <div style="padding:1.25rem; flex:1; display:flex; flex-direction:column;">
-                    <h3 style="font-size:1.1rem; margin-bottom:0.4rem;">${food.name}</h3>
+                    <h3 style="font-size:1.1rem; margin-bottom:0.25rem;">${food.name}</h3>
+                    <div class="food-restaurant-tag"><i class="fa-solid fa-store"></i> ${food.restaurant_name || 'NutriRoute Kitchen'}</div>
                     <p style="font-size:0.825rem; color:var(--text-muted); margin-bottom:1rem; flex:1;">${item.reason || food.description || ''}</p>
                     
                     <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:0.4rem; background:var(--bg-input, #f3f4f6); padding:0.6rem; border-radius:8px; text-align:center; font-size:0.75rem; font-weight:600; margin-bottom:1rem;">

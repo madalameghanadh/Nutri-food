@@ -1,4 +1,5 @@
 const supabase = require('../config/supabase');
+const { enrichFood } = require('../utils/foodEnricher');
 
 const favoriteController = {
     // GET /api/favorites
@@ -17,7 +18,7 @@ const favoriteController = {
             const formatted = (favorites || []).map(f => ({
                 favoriteId: f.id,
                 createdAt: f.created_at,
-                food: f.foods
+                food: enrichFood(f.foods)
             })).filter(f => f.food !== null);
 
             return res.status(200).json({

@@ -102,7 +102,7 @@
             container.innerHTML = `
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:2rem;">
                     <div>
-                        <img src="${food.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800'}" alt="${food.name}" style="width:100%; max-height:400px; object-fit:cover; border-radius:16px; box-shadow:var(--shadow-md);">
+                        <img src="${food.image || 'images/foods/avocado-quinoa-bowl.jpg'}" alt="${food.name}" style="width:100%; max-height:400px; object-fit:cover; border-radius:16px; box-shadow:var(--shadow-md);">
                     </div>
 
                     <div style="display:flex; flex-direction:column; gap:1.25rem;">
@@ -111,7 +111,8 @@
                                 <span class="badge badge-secondary" style="text-transform:uppercase;">${food.category}</span>
                                 <span style="font-size:1.8rem; font-weight:800; color:var(--primary);">₹${food.price || 150}</span>
                             </div>
-                            <h1 style="font-size:2.2rem; font-weight:800; margin-bottom:0.5rem;">${food.name}</h1>
+                            <h1 style="font-size:2.2rem; font-weight:800; margin-bottom:0.4rem;">${food.name}</h1>
+                            <div class="food-restaurant-detail"><i class="fa-solid fa-store"></i> Restaurant: <strong>${food.restaurant_name || 'NutriRoute Kitchen'}</strong></div>
                             <p class="text-muted" style="font-size:1rem;">${food.description || ''}</p>
                         </div>
 

@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const OrderItemSchema = new mongoose.Schema({
     food_id: { type: String },
     name: { type: String, required: true },
+    restaurant_name: { type: String, default: 'NutriRoute Kitchen' },
     price: { type: Number, required: true },
     quantity: { type: Number, default: 1 },
     calories: { type: Number, default: 200 },

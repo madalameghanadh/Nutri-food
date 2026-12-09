@@ -1,4 +1,5 @@
 const supabase = require('../config/supabase');
+const { enrichFood, enrichFoods } = require('../utils/foodEnricher');
 
 const foodController = {
     // GET /api/foods
@@ -27,10 +28,12 @@ const foodController = {
                 return res.status(400).json({ success: false, message: error.message });
             }
 
+            const enriched = enrichFoods(foods || []);
+
             return res.status(200).json({
                 success: true,
-                count: foods ? foods.length : 0,
-                foods: foods || []
+                count: enriched.length,
+                foods: enriched
             });
         } catch (err) {
             next(err);
@@ -54,7 +57,7 @@ const foodController = {
 
             return res.status(200).json({
                 success: true,
-                food
+                food: enrichFood(food)
             });
         } catch (err) {
             next(err);

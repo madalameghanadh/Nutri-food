@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 
 const FoodSchema = new mongoose.Schema({
     name: { type: String, required: true, trim: true },
+    restaurant_name: { type: String, default: 'NutriRoute Kitchen', trim: true },
     category: { type: String, default: 'Healthy' },
     calories: { type: Number, required: true },
     protein: { type: Number, default: 0 },

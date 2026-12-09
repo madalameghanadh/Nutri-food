@@ -1,4 +1,5 @@
 const supabase = require('../config/supabase');
+const { FOOD_METADATA } = require('../utils/foodEnricher');
 
 const FOODS_SEED = [
     {
@@ -458,7 +459,26 @@ async function seedFoods() {
     try {
         let seededCount = 0;
 
-        for (const foodItem of FOODS_SEED) {
+        for (const rawItem of FOODS_SEED) {
+            const meta = FOOD_METADATA[rawItem.name] || {};
+            // Sync Supabase schema columns cleanly without failing on non-table optional columns
+            const foodItem = {
+                name: rawItem.name,
+                category: rawItem.category,
+                description: rawItem.description,
+                calories: rawItem.calories,
+                protein: rawItem.protein,
+                carbohydrates: rawItem.carbohydrates,
+                fat: rawItem.fat,
+                fiber: rawItem.fiber,
+                sugar: rawItem.sugar,
+                serving_size: rawItem.serving_size,
+                diet_type: rawItem.diet_type,
+                allergens: rawItem.allergens,
+                health_benefits: rawItem.health_benefits,
+                image: meta.image || rawItem.image,
+                tags: rawItem.tags
+            };
             const { data: existing } = await supabase
                 .from('foods')
                 .select('id')

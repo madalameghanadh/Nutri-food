@@ -12,9 +12,12 @@ require('dotenv').config();
 
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/nutriroute';
 
+const { FOOD_METADATA } = require('../utils/foodEnricher');
+
 const SAMPLE_FOODS = [
     {
         name: "Avocado & Quinoa Power Bowl",
+        restaurant_name: FOOD_METADATA["Avocado & Quinoa Power Bowl"].restaurant_name,
         category: "Salads & Bowls",
         calories: 420,
         protein: 14,
@@ -26,11 +29,12 @@ const SAMPLE_FOODS = [
         allergens: [],
         price: 240,
         rating: 4.9,
-        image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600",
+        image: FOOD_METADATA["Avocado & Quinoa Power Bowl"].image,
         description: "Nutrient-packed bowl with Hass avocado, organic tricolor quinoa, roasted chickpeas, and tahini drizzle."
     },
     {
         name: "Grilled Mediterranean Salmon",
+        restaurant_name: FOOD_METADATA["Grilled Mediterranean Salmon"].restaurant_name,
         category: "High-Protein Meals",
         calories: 510,
         protein: 42,
@@ -42,11 +46,12 @@ const SAMPLE_FOODS = [
         allergens: ["Fish"],
         price: 380,
         rating: 5.0,
-        image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600",
+        image: FOOD_METADATA["Grilled Mediterranean Salmon"].image,
         description: "Wild-caught salmon fillet grilled with herb infused olive oil, served with steamed asparagus and lemon wedges."
     },
     {
-        name: "Spiced Green Moong Sprout Salad",
+        name: "Sprouted Moong Salad",
+        restaurant_name: FOOD_METADATA["Sprouted Moong Salad"].restaurant_name,
         category: "Detox & Light Meals",
         calories: 220,
         protein: 16,
@@ -58,11 +63,12 @@ const SAMPLE_FOODS = [
         allergens: [],
         price: 140,
         rating: 4.8,
-        image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
+        image: FOOD_METADATA["Sprouted Moong Salad"].image,
         description: "Fresh sprouted moong beans tossed with pomegranate seeds, cucumber, mint, and cumin lime vinaigrette."
     },
     {
         name: "Keto Paneer Tikka Skewers",
+        restaurant_name: FOOD_METADATA["Keto Paneer Tikka Skewers"].restaurant_name,
         category: "Keto & Low-Carb",
         calories: 360,
         protein: 22,
@@ -74,11 +80,12 @@ const SAMPLE_FOODS = [
         allergens: ["Dairy"],
         price: 220,
         rating: 4.7,
-        image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600",
+        image: FOOD_METADATA["Keto Paneer Tikka Skewers"].image,
         description: "Fresh cottage cheese cubes marinated in Greek yogurt and stone-ground Indian spices, tandoor grilled."
     },
     {
         name: "Chia Berry Antioxidant Pudding",
+        restaurant_name: FOOD_METADATA["Chia Berry Antioxidant Pudding"].restaurant_name,
         category: "Healthy Desserts & Breakfast",
         calories: 260,
         protein: 8,
@@ -90,8 +97,42 @@ const SAMPLE_FOODS = [
         allergens: [],
         price: 160,
         rating: 4.9,
-        image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",
+        image: FOOD_METADATA["Chia Berry Antioxidant Pudding"].image,
         description: "Overnight chia seeds soaked in unsweetened almond milk, layered with wild blueberries and toasted almonds."
+    },
+    {
+        name: "Palak Paneer with Whole Wheat Roti",
+        restaurant_name: FOOD_METADATA["Palak Paneer with Whole Wheat Roti"].restaurant_name,
+        category: "Dinner",
+        calories: 390,
+        protein: 18,
+        carbs: 30,
+        fat: 20,
+        fiber: 6,
+        glycemic_index: 30,
+        diet_tags: ["Vegetarian", "High-Protein"],
+        allergens: ["Dairy", "Gluten"],
+        price: 210,
+        rating: 4.9,
+        image: FOOD_METADATA["Palak Paneer with Whole Wheat Roti"].image,
+        description: "Cottage cheese cubes cooked in smooth spinach gravy with garlic and Indian spices."
+    },
+    {
+        name: "Punjabi Rajma Masala with Brown Rice",
+        restaurant_name: FOOD_METADATA["Punjabi Rajma Masala with Brown Rice"].restaurant_name,
+        category: "Lunch",
+        calories: 420,
+        protein: 16,
+        carbs: 68,
+        fat: 8,
+        fiber: 12,
+        glycemic_index: 35,
+        diet_tags: ["Vegetarian", "High-Fiber"],
+        allergens: [],
+        price: 180,
+        rating: 4.8,
+        image: FOOD_METADATA["Punjabi Rajma Masala with Brown Rice"].image,
+        description: "Red kidney beans cooked in aromatic tomato-onion gravy served over brown rice."
     }
 ];
 

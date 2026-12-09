@@ -1,4 +1,5 @@
 const supabase = require('../config/supabase');
+const { enrichFood } = require('../utils/foodEnricher');
 
 const historyController = {
     // GET /api/history
@@ -21,7 +22,7 @@ const historyController = {
                 createdAt: h.created_at,
                 score: h.score,
                 reason: h.reason,
-                food: h.foods
+                food: enrichFood(h.foods)
             }));
 
             return res.status(200).json({

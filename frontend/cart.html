@@ -252,6 +252,7 @@
                                 <img src="${item.image}" alt="${item.name}" class="cart-item-img">
                                 <div>
                                     <div style="font-weight:600; font-size:0.95rem;">${item.name}</div>
+                                    <div class="food-restaurant-tag" style="margin-top:0.2rem; margin-bottom:0.25rem;"><i class="fa-solid fa-store"></i> ${item.restaurant_name || 'NutriRoute Kitchen'}</div>
                                     <span class="badge ${item.diet_type === 'Vegan' ? 'badge-primary' : (item.diet_type === 'Vegetarian' ? 'badge-success' : 'badge-warning')}" style="font-size:0.75rem;">
                                         ${item.diet_type}
                                     </span>

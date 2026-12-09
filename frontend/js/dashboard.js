@@ -88,12 +88,13 @@ function renderDashboardRecommendations(recs) {
         return `
             <div class="card food-card dash-rec-card">
                 <div class="dash-rec-main">
-                    <img src="${food.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200'}" alt="${food.name}" class="dash-rec-img">
+                    <img src="${food.image || 'images/foods/avocado-quinoa-bowl.jpg'}" alt="${food.name}" class="dash-rec-img">
                     <div class="dash-rec-info">
                         <div class="dash-rec-header">
                             <h4 class="dash-rec-title">${food.name}</h4>
                             <span class="badge badge-success dash-rec-badge"><i class="fa-solid fa-sparkles"></i> ${r.score}% Match</span>
                         </div>
+                        <div class="dash-rec-restaurant"><i class="fa-solid fa-store"></i> ${food.restaurant_name || 'NutriRoute Kitchen'}</div>
                         <p class="dash-rec-reason">${r.reason || 'Matches your dietary profile.'}</p>
                     </div>
                 </div>

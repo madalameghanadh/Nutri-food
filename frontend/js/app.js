@@ -262,6 +262,7 @@ const NutriApp = {
             </div>
             <div class="food-card-body">
                 <h3 class="food-card-title">${food.name}</h3>
+                <div class="food-restaurant-tag"><i class="fa-solid fa-store"></i> ${food.restaurant_name || 'NutriRoute Kitchen'}</div>
                 <div class="food-tags">
                     <span class="badge badge-primary">${food.diet}</span>
                     <span class="badge badge-secondary">${food.cuisine}</span>

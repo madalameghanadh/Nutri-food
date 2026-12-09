@@ -52,8 +52,11 @@ function renderHistory(historyList) {
                 <td style="padding:1rem; font-size:0.875rem; color:var(--text-muted);">${item.date || 'Recently'}</td>
                 <td style="padding:1rem; font-weight:600;">
                     <div style="display:flex; align-items:center; gap:0.75rem;">
-                        <img src="${food.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100'}" alt="${food.name || ''}" style="width:40px; height:40px; border-radius:6px; object-fit:cover;">
-                        <span>${food.name || 'Food item'}</span>
+                        <img src="${food.image || 'images/foods/avocado-quinoa-bowl.jpg'}" alt="${food.name || ''}" style="width:40px; height:40px; border-radius:6px; object-fit:cover;">
+                        <div>
+                            <div>${food.name || 'Food item'}</div>
+                            <div class="food-restaurant-tag" style="margin:0;"><i class="fa-solid fa-store"></i> ${food.restaurant_name || 'NutriRoute Kitchen'}</div>
+                        </div>
                     </div>
                 </td>
                 <td style="padding:1rem;">

@@ -40,13 +40,14 @@ const CartService = {
             items.push({
                 id: food.id || `temp-${Date.now()}`,
                 name: food.name,
+                restaurant_name: food.restaurant_name || 'NutriRoute Kitchen',
                 category: food.category || 'Healthy Food',
                 price: price,
                 calories: calories,
                 protein: protein,
                 carbohydrates: carbs,
                 fat: fat,
-                image: food.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600',
+                image: food.image || 'images/foods/avocado-quinoa-bowl.jpg',
                 diet_type: food.diet_type || 'Vegetarian',
                 serving_size: food.serving_size || '1 serving',
                 quantity: quantity

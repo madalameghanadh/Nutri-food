@@ -1,5 +1,6 @@
 const supabase = require('../config/supabase');
 const RecommendationEngine = require('../services/recommendationEngine');
+const { enrichRecommendationList } = require('../utils/foodEnricher');
 
 const recommendationController = {
     // GET /api/recommendations
@@ -21,7 +22,9 @@ const recommendationController = {
                 return res.status(500).json({ success: false, message: 'Failed to fetch foods dataset.' });
             }
 
-            const scoredRecommendations = RecommendationEngine.generateRecommendations(foods || [], healthProfile || {});
+            const scoredRecommendations = enrichRecommendationList(
+                RecommendationEngine.generateRecommendations(foods || [], healthProfile || {})
+            );
 
             return res.status(200).json({
                 success: true,
@@ -59,8 +62,10 @@ const recommendationController = {
                 return res.status(500).json({ success: false, message: 'Failed to fetch foods dataset.' });
             }
 
-            // 3. Run Recommendation Engine
-            const scoredResults = RecommendationEngine.generateRecommendations(foods, healthProfile);
+            // 3. Run Recommendation Engine & enrich food metadata
+            const scoredResults = enrichRecommendationList(
+                RecommendationEngine.generateRecommendations(foods, healthProfile)
+            );
 
             // 4. Save top 10 generated recommendations into recommendation_history
             const top10 = scoredResults.slice(0, 10);
