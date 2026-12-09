@@ -4,6 +4,7 @@
  */
 
 let allRecommendations = [];
+let allCatalogFoods = [];
 let currentCategoryFilter = 'All';
 let currentDietFilter = 'All';
 let searchQuery = '';
@@ -27,10 +28,17 @@ async function loadRecommendations() {
         `;
     }
 
-    const res = await NutriCommon.apiFetch('/recommendations/generate', { method: 'POST' });
+    const [recRes, catalogRes] = await Promise.all([
+        NutriCommon.apiFetch('/recommendations/generate', { method: 'POST' }),
+        NutriCommon.apiFetch('/foods')
+    ]);
 
-    if (res.success && Array.isArray(res.recommendations)) {
-        allRecommendations = res.recommendations;
+    if (catalogRes.success && Array.isArray(catalogRes.foods)) {
+        allCatalogFoods = catalogRes.foods;
+    }
+
+    if (recRes.success && Array.isArray(recRes.recommendations)) {
+        allRecommendations = recRes.recommendations;
         renderRecommendations();
     } else {
         // Fallback fetch
@@ -38,11 +46,18 @@ async function loadRecommendations() {
         if (getRes.success && Array.isArray(getRes.recommendations)) {
             allRecommendations = getRes.recommendations;
             renderRecommendations();
+        } else if (allCatalogFoods.length > 0) {
+            allRecommendations = allCatalogFoods.map(f => ({
+                food: f,
+                score: 85,
+                reason: f.description || 'Nutritious chef-prepared meal.'
+            }));
+            renderRecommendations();
         } else if (container) {
             container.innerHTML = `
                 <div style="grid-column: 1 / -1; text-align:center; padding:3rem;" class="card">
                     <i class="fa-solid fa-triangle-exclamation" style="font-size:2.5rem; color:var(--warning); margin-bottom:1rem;"></i>
-                    <p>${res.message || 'Failed to load recommendations.'}</p>
+                    <p>${recRes.message || 'Failed to load recommendations.'}</p>
                     <button onclick="loadRecommendations()" class="btn btn-primary" style="margin-top:1rem;">Retry</button>
                 </div>
             `;
@@ -51,29 +66,47 @@ async function loadRecommendations() {
 }
 
 function filterRecommendations() {
-    return allRecommendations.filter(item => {
+    // When user explicitly picks a specific diet filter (e.g., Non-Vegetarian),
+    // search across both personalized items AND the full restaurant food catalog
+    // so dishes outside their default diet profile can still be explored cleanly.
+    let sourceList = allRecommendations;
+    if (currentDietFilter !== 'All' && allCatalogFoods.length > 0) {
+        const recMap = new Map(allRecommendations.map(r => [r.food?.id, r]));
+        sourceList = allCatalogFoods.map(food => {
+            if (recMap.has(food.id)) return recMap.get(food.id);
+            return {
+                food,
+                score: food.protein >= 20 ? 90 : 82,
+                reason: `${food.diet_type || 'Healthy'} selection from ${food.restaurant_name || 'NutriRoute Kitchen'}. ${food.description || ''}`
+            };
+        });
+    }
+
+    return sourceList.filter(item => {
         const food = item.food;
+        if (!food) return false;
 
         // Category check
         if (currentCategoryFilter !== 'All' && food.category !== currentCategoryFilter) {
             return false;
         }
 
-        // Diet check
+        // Exact diet check (avoids "non-vegetarian" matching "vegetarian" substring)
         if (currentDietFilter !== 'All') {
-            const foodDiet = (food.diet_type || food.diet || '').toLowerCase();
-            if (!foodDiet.includes(currentDietFilter.toLowerCase())) {
+            const foodDiet = (food.diet_type || food.diet || '').trim().toLowerCase();
+            if (foodDiet !== currentDietFilter.trim().toLowerCase()) {
                 return false;
             }
         }
 
-        // Search query check
+        // Search query check (matches food name, restaurant name, description, or tags)
         if (searchQuery) {
             const q = searchQuery.toLowerCase();
             const nameMatch = food.name.toLowerCase().includes(q);
+            const restMatch = (food.restaurant_name || '').toLowerCase().includes(q);
             const descMatch = (food.description || '').toLowerCase().includes(q);
             const tagMatch = Array.isArray(food.tags) && food.tags.some(t => t.toLowerCase().includes(q));
-            if (!nameMatch && !descMatch && !tagMatch) return false;
+            if (!nameMatch && !restMatch && !descMatch && !tagMatch) return false;
         }
 
         return true;

@@ -133,6 +133,40 @@ const SAMPLE_FOODS = [
         rating: 4.8,
         image: FOOD_METADATA["Punjabi Rajma Masala with Brown Rice"].image,
         description: "Red kidney beans cooked in aromatic tomato-onion gravy served over brown rice."
+    },
+    {
+        name: "Hyderabadi Chicken Dum Biryani (Lite)",
+        restaurant_name: FOOD_METADATA["Hyderabadi Chicken Dum Biryani (Lite)"].restaurant_name,
+        category: "Lunch",
+        calories: 520,
+        protein: 32,
+        carbs: 58,
+        fat: 15,
+        fiber: 4,
+        glycemic_index: 48,
+        diet_tags: ["Non-Vegetarian", "High-Protein"],
+        allergens: ["Dairy"],
+        price: 260,
+        rating: 4.9,
+        image: FOOD_METADATA["Hyderabadi Chicken Dum Biryani (Lite)"].image,
+        description: "Lean chicken marinated in yogurt and saffron, layered with aromatic basmati rice cooked with minimal ghee."
+    },
+    {
+        name: "Tandoori Chicken Tikka Skewers",
+        restaurant_name: FOOD_METADATA["Tandoori Chicken Tikka Skewers"].restaurant_name,
+        category: "Dinner",
+        calories: 340,
+        protein: 36,
+        carbs: 8,
+        fat: 14,
+        fiber: 2,
+        glycemic_index: 15,
+        diet_tags: ["Non-Vegetarian", "High-Protein", "Keto-Friendly"],
+        allergens: ["Dairy"],
+        price: 250,
+        rating: 4.9,
+        image: FOOD_METADATA["Tandoori Chicken Tikka Skewers"].image,
+        description: "Boneless chicken breast chunks marinated in spiced Greek yogurt and charcoal roasted in tandoor."
     }
 ];
 

@@ -149,6 +149,36 @@ const FOOD_METADATA = {
         image: "images/foods/chia-berry-pudding.jpg",
         restaurant_name: "NutriCrunch Cafe",
         price: 160
+    },
+    "Hyderabadi Chicken Dum Biryani (Lite)": {
+        image: "images/foods/chicken-biryani.jpg",
+        restaurant_name: "Royal Biryani & Spice",
+        price: 260
+    },
+    "Tandoori Chicken Tikka Skewers": {
+        image: "images/foods/tandoori-chicken-tikka.jpg",
+        restaurant_name: "Royal Tandoor & Curry",
+        price: 250
+    },
+    "Egg Bhurji with Whole Wheat Roti": {
+        image: "images/foods/egg-bhurji.jpg",
+        restaurant_name: "Punjab Rasoi & Dhaba",
+        price: 130
+    },
+    "Garlic Butter Prawns with Herbs": {
+        image: "images/foods/garlic-prawns.jpg",
+        restaurant_name: "Coastal Spice Grill",
+        price: 340
+    },
+    "Pepper Chicken Roast Bowl": {
+        image: "images/foods/pepper-chicken.jpg",
+        restaurant_name: "Dakshin Tiffin House",
+        price: 240
+    },
+    "Grilled Chicken Caesar Salad": {
+        image: "images/foods/chicken-caesar-salad.jpg",
+        restaurant_name: "FitFuel Bistro",
+        price: 230
     }
 };
 
